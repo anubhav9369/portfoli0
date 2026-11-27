@@ -184,7 +184,8 @@ def predict():
             "confidence": round(prob, 3)}` },
       { title:"Results", body:[
         "The system reached <em>96% classification accuracy</em> across politically diverse sources, with robust generalisation to unseen distributions.",
-        "Most importantly, it disappears into the workflow — no copy-pasting, no extra tabs, just a quiet signal where you already read." ] }
+        "Most importantly, it disappears into the workflow — no copy-pasting, no extra tabs, just a quiet signal where you already read.",
+        "Presented at <em>ICNCS 2025</em>, VIT Chennai." ] }
     ]
   },
   "brain-tumor": {
@@ -414,9 +415,55 @@ roles = best_fit_roles(sections)     # role recommendations
       { title:"Results", body:[
         "A live Streamlit app that turns a raw PDF into structured, actionable insight — ATS score, role fit, and interview prep — with transparent benchmarks across three prompting strategies." ] }
     ]
+  },
+
+  "framefinder": {
+    name: "FrameFinder — AI Photo Platform for Event Photographers",
+    tagline: "Guests find their photos with a selfie, photographers sell in-gallery. Face-recognition photo sharing built as a real SaaS — live in production since Oct 2026.",
+    type: "SaaS · AI Photo Platform",
+    role: "Founder & Full-stack Developer",
+    built: "Oct 2026",
+    updated: "2026",
+    visit: "https://framefinderr-lake.vercel.app/",
+    source: "https://github.com/anubhav9369/FrameFinder",
+    cover: "proj-framefinder-cover.png",
+    tech: ["Next.js 14","Supabase","Razorpay","Face Recognition","Vercel"],
+    sections: [
+      { title:"Why I Built This", body:[
+        "After an event, photographers sit on thousands of photos and guests never find theirs. Sharing a Drive link is not a product — nobody searches through 2,000 files.",
+        "FrameFinder fixes the discovery problem: <em>upload once, guests find themselves with a selfie</em>, and photographers can sell the photos people actually want." ] },
+      { title:"How It Works", body:[
+        "Photographers upload event photos into ceremony folders on <em>Next.js 14 + Supabase</em>. A guest takes a selfie, face recognition matches their moments, and the gallery is theirs.",
+        "In-gallery selling runs on <em>Razorpay</em> — one free trial event, then paid access. The landing page and production app are live on Vercel." ] },
+      { title:"Results", body:[
+        "Live in production since <em>Oct 2026</em> at framefinderr-lake.vercel.app, with the full codebase public on GitHub. The next step is the first paying wedding client." ] }
+    ]
+  },
+  "lcgr-moe": {
+    name: "LCGR-MoE — Deterministic Mixture-of-Experts Decoder for Surface Codes",
+    tagline: "A deterministic MoE decoder for surface codes, with confidence-gated MWPM fallback. An honest ablation study: routing helps the neural decoder, three experts tie one, and MWPM still wins.",
+    type: "Quantum ML · Research",
+    role: "Implementation & Experiments (C-DAC Chennai)",
+    built: "Nov 2026",
+    updated: "2026",
+    visit: "",
+    source: "",
+    cover: "proj-lcgr-cover.png",
+    tech: ["Quantum ML","Surface Codes","Mixture-of-Experts","Research"],
+    sections: [
+      { title:"Why I Built This", body:[
+        "Quantum error correction needs decoders that are fast, reliable and honest about their limits. LCGR-MoE asks a narrow question: does <em>deterministic, content-based routing</em> to regime-specific experts beat a single neural decoder — or a fixed random router?",
+        "Built with the C-DAC Chennai team (P V Akhila, Abhishek Sharma, Kailash S). Anubhav implemented v4.1 and ran the experiments." ] },
+      { title:"How It Works", body:[
+        "Three heterogeneous experts (sparse, chain, boundary) are chosen by a <em>deterministic routing rule with zero learned parameters</em> — syndrome size, chain ratio and boundary contact — instead of a learned gate.",
+        "A whole-shot <em>confidence-gated MWPM fallback</em> catches low-confidence shots. Evaluated at distances d=3, 5 and 7, T=d rounds, physical error rate p=0.02." ] },
+      { title:"Results", body:[
+        "Deterministic routing clearly helps the neural decoder, and only the sparse expert specialises at every distance — but the stitched system <em>ties fixed-random routing</em>, and three experts tie one.",
+        "It does not beat MWPM anywhere. That is the finding, not a failure: a 49-page manuscript in preparation for <em>Quantum Machine Intelligence</em>, with projection results and a comparison against Chongder, QuantumSMoE, LATTE, NMWPM and the Rethink paper." ] }
+    ]
   }
 };
-const ORDER = ["misinformation","brain-tumor","grant-eval","papermind","spendly","medisimplify","clackr","resume-ai"];
+const ORDER = ["misinformation","brain-tumor","grant-eval","papermind","spendly","medisimplify","clackr","resume-ai","framefinder","lcgr-moe"];
 
 /* ═══ RENDER ═══ */
 function imgPh(label){return `<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>${label}</div>`;}
