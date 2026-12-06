@@ -416,10 +416,30 @@ roles = best_fit_roles(sections)     # role recommendations
         "A live Streamlit app that turns a raw PDF into structured, actionable insight — ATS score, role fit, and interview prep — with transparent benchmarks across three prompting strategies." ] }
     ]
   },
-
-
+  "farmaish": {
+    name: "Farmaish — Vintage Indian Stereo Cassette Recorder",
+    tagline: "A vintage Indian stereo cassette recorder you can actually operate. Pick a tape off the shelf, push it in, and the room it came from arrives around the deck.",
+    type: "Web App · Music",
+    role: "Full-stack Developer",
+    built: "Aug 2026",
+    updated: "2026",
+    visit: "https://farmaish-rose.vercel.app/",
+    source: "https://github.com/anubhav9369/Farmaish",
+    cover: "proj-farmaish-cover.png",
+    tech: ["JavaScript","Web Audio","Vercel","Saavn API"],
+    sections: [
+      { title:"Why I Built This", body:[
+        "Farmaish is what you call the station to request a song — and that is exactly what this is: a desi tape deck for the browser.",
+        "A vintage Indian stereo cassette recorder, rebuilt as a web app you can actually operate — tapes, buttons, tuning dial and all." ] },
+      { title:"How It Works", body:[
+        "Pick a tape off the shelf — Salon Mix, Highway Tape and more — push it in, and the deck plays it while the room on screen changes to match the tape.",
+        "Songs come from <em>YouTube and the Saavn API</em> (exact song IDs, so a search never drifts into a remix), with a Vercel serverless endpoint serving the Saavn calls. Vanilla JavaScript, HTML and CSS — no framework." ] },
+      { title:"Results", body:[
+        "Live at <em>farmaish-rose.vercel.app</em> since Aug 2026, with the full codebase public on GitHub. Every tape's videos were checked twice before shipping — once that the video exists, and once that it actually plays in an embed." ] }
+    ]
+  }
 };
-const ORDER = ["misinformation","brain-tumor","grant-eval","papermind","spendly","medisimplify","clackr","resume-ai"];
+const ORDER = ["misinformation","brain-tumor","grant-eval","papermind","spendly","medisimplify","clackr","resume-ai","farmaish"];
 
 /* ═══ RENDER ═══ */
 function imgPh(label){return `<div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>${label}</div>`;}
