@@ -323,30 +323,30 @@ useBudgetStore.setState((s) => ({
   },
   "medisimplify": {
     name: "MediSimplify — Medical Report Simplifier",
-    tagline: "Sentence-BERT + FAISS + BART that translates dense medical reports into plain English, with OCR for PDF ingestion and a zero-setup dual-view interface.",
+    tagline: "Gemini 3.5 Flash-Lite that translates dense medical reports into plain English, with vision OCR for scanned PDFs and a zero-setup dual-view interface.",
     type: "NLP · Healthcare",
     role: "ML Engineer",
     built: "2026",
     updated: "2026",
-    visit: "https://medisimple.streamlit.app/",
+    visit: "https://medisimple-vercel-anubhav9369s-projects.vercel.app/",
     source: "https://github.com/anubhav9369/medisimple",
     cover: "proj-medisimplify-cover.png",
-    tech: ["Sentence-BERT","FAISS","BART","OCR","Python"],
+    tech: ["Gemini 3.5 Flash-Lite","Next.js","Vercel","OCR","Python"],
     sections: [
       { title:"Why I Built This", body:[
         "Medical reports are written for clinicians, not patients. The jargon leaves people anxious and confused about their own health.",
         "I wanted a tool that turns that language into something <em>anyone can understand</em> — without losing the meaning." ], img:"proj-medisimplify-1.png" },
       { title:"How It Works", body:[
-        "<em>Sentence-BERT</em> + <em>FAISS</em> retrieve relevant medical context, and <em>BART</em> rewrites complex passages into plain English. <em>OCR</em> handles PDF ingestion so you can drop in a scanned report.",
-        "A dual-view interface shows the original and the simplified text side by side — zero setup required." ], file:"simplify.py", code:`text = ocr(pdf)                         # scanned report -> text
-q_emb = sbert.encode(sentences)         # Sentence-BERT
-ctx = faiss_index.search(q_emb, k=5)    # retrieve medical context
+        "Scanned PDF pages are rendered to images and read by <em>Gemini 3.5 Flash-Lite</em> vision OCR; the same model then rewrites complex passages into plain English under a six-rule prompt, with an 8,000-character cap and a safety filter.",
+        "A dual-view interface shows the original and the simplified text side by side — zero setup required." ], file:"simplify.py", code:`text = extract(pdf)                    # PyPDF2 / PyMuPDF
+if scanned: text = gemini_ocr(pages)    # Gemini vision, 150 DPI
 
-simple = bart.generate(                 # rewrite in plain English
-    prompt=f"Explain simply: {sentence}\\nContext: {ctx}")
+simple = gemini.generate(               # rewrite in plain English
+    model="gemini-3.5-flash-lite",
+    prompt=six_rule_prompt(text))       # 8,000-char cap, safety filter
 # dual-view:  original  <->  simplified` },
       { title:"Results", body:[
-        "Complex medical reports, readable in seconds — accepting both PDF and text input through one clean interface." ] }
+        "Complex medical reports, readable in seconds — accepting PDF, image and text input through one clean interface, now on Vercel with no Streamlit sleep delays." ] }
     ]
   },
   "clackr": {
@@ -385,35 +385,36 @@ setWpm(correctChars / 5 / (elapsed / 60));` },
   },
   "resume-ai": {
     name: "ResumeAI — Intelligent Resume Analyzer",
-    tagline: "An AI resume-analysis chatbot built on LLaMA 3.1 via Groq, with ATS compatibility scoring, best-fit role recommendations, an interview-question generator, and per-query cost/latency tracking.",
+    tagline: "An AI resume-analysis chatbot built on Gemini 3.5 Flash-Lite, with ATS compatibility scoring, best-fit role recommendations, an interview-question generator, and per-query cost/latency tracking.",
     type: "GenAI · LLM App",
     role: "ML Engineer",
     built: "Mar 2026",
     updated: "2026",
-    visit: "https://resume-ai-chatb0t.streamlit.app/",
+    visit: "https://resume-ai-vercel-anubhav9369s-projects.vercel.app/",
     source: "https://github.com/anubhav9369/resume-ai-chatbot",
     cover: "proj-resumeai-cover.png",
-    tech: ["LLaMA 3.1","Groq","Streamlit","PyMuPDF","Prompt Engineering","tiktoken"],
+    tech: ["Gemini 3.5 Flash-Lite","Next.js","Vercel","PyMuPDF","Prompt Engineering","tiktoken"],
     sections: [
       { title:"Why I Built This", body:[
         "Resume feedback online is generic and rarely tells you what actually matters — whether you'll pass an ATS, which roles you fit, or how to prep for the interview that follows.",
         "I wanted a tool that gave <em>measurable</em>, structured analysis, and that let me compare prompting strategies head to head on cost, latency and quality." ], img:"proj-resumeai-1.png" },
       { title:"How It Works", body:[
-        "A PDF resume is parsed with <em>PyMuPDF</em>, sectioned by a custom loader, then run through one of three prompt strategies — Zero-Shot, Few-Shot, or Chain-of-Thought — against <em>LLaMA 3.1 via Groq</em>.",
+        "A PDF resume is parsed with <em>PyMuPDF</em>, sectioned by a custom loader, then run through one of three prompt strategies — Zero-Shot, Few-Shot, or Chain-of-Thought — against <em>Gemini 3.5 Flash-Lite</em>.",
         "The app benchmarks each strategy and returns an ATS score, strengths and gaps, best-fit roles, and generated interview questions — tracking cost and latency per query." ],
-        file:"app.py", code:`import fitz  # PyMuPDF
+        file:"analyze.py", code:`import fitz  # PyMuPDF
 
 text = fitz.open(stream=pdf).get_text()
 sections = ResumeLoader(text).parse()
 
-prompt = build_prompt(sections, strategy="chain_of_thought")
-resp = groq.chat("llama-3.1-8b-instant", prompt)
+resp = client.chat.completions.create(
+    model="gemini-3.5-flash-lite",    # Gemini OpenAI-compatible API
+    messages=build_prompt(sections, strategy="few_shot"),
+    temperature=0.2, max_tokens=800)
 
-ats   = score_ats(sections)          # ATS compatibility
-roles = best_fit_roles(sections)     # role recommendations
+analysis = extract_json(resp)        # ATS score, strengths, gaps, roles
 # logs cost + latency for every query` },
       { title:"Results", body:[
-        "A live Streamlit app that turns a raw PDF into structured, actionable insight — ATS score, role fit, and interview prep — with transparent benchmarks across three prompting strategies." ] }
+        "A live Vercel app that turns a raw PDF into structured, actionable insight — ATS score, role fit, and interview prep — with transparent benchmarks across three prompting strategies." ] }
     ]
   },
   "farmaish": {
