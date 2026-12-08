@@ -228,34 +228,34 @@ class HybridNet(nn.Module):                # DenseNet121 + quantum
   },
   "grant-eval": {
     name: "AI Research Grant Evaluation & Monitoring System",
-    tagline: "A hybrid NLP + gradient-boosting pipeline that predicts funding decisions with SHAP-backed explainability, and flags fund-misuse anomalies on a live dashboard.",
+    tagline: "A TF-IDF + RandomForest pipeline that predicts grant acceptance with a transparent score breakdown — then sets up, tracks and reports on funded projects, now live on Vercel with a hosted Turso database.",
     type: "NLP · Explainable AI",
     role: "ML Engineer & Data Scientist",
     built: "Nov 2025",
-    updated: "2025",
-    visit: "https://ai-grant-monitoring-system.streamlit.app/",
+    updated: "2026",
+    visit: "https://grant-eval-vercel-anubhav9369s-projects.vercel.app/",
     source: "https://github.com/anubhav9369/Enhancing-Monitoring-and-Management-of-Research-Grants-Using-AI",
     cover: "proj-grant-eval-cover.png",
-    tech: ["SciBERT","XGBoost","SHAP","Streamlit","Python"],
+    tech: ["TF-IDF","RandomForest","Scikit-learn","Next.js","Vercel","Turso"],
     sections: [
       { title:"Why I Built This", body:[
         "Grant funding decisions carry huge stakes, yet the reasoning behind them is often opaque. Program administrators need predictions they can <em>defend to stakeholders</em>, not just a score.",
         "I set out to build a pipeline that was accurate <em>and</em> explainable end to end." ], img:"proj-grant-eval-1.png" },
       { title:"How It Works", body:[
-        "<em>SciBERT</em> embeddings feed an <em>XGBoost</em> classifier, with <em>SHAP</em> decomposition exposing exactly which factors drove each prediction.",
-        "A real-time <em>Streamlit</em> dashboard surfaces allocation metrics and flags fund-misuse anomalies, giving administrators a single portfolio-level view." ], file:"evaluate.py", code:`from transformers import AutoModel
-import xgboost as xgb, shap
+        "A <em>TF-IDF</em> vectorizer (1,000 features) feeds a <em>scikit-learn RandomForest</em>, and hand-written heuristic boosts — prior publications, past grants, abstract quality, funding fit — adjust the model score into a final probability with a verdict band.",
+        "The 'explanation' is a transparent breakdown of the base score plus each boost — a bar chart of five numbers, not a black box. Projects then live in a hosted <em>Turso</em> database: setup with phases, progress and budget tracking with rule-based issue flags, and a reports dashboard — all on <em>Next.js + Vercel</em>, no Streamlit sleep delays." ], file:"scoring.py", code:`from sklearn.ensemble import RandomForestClassifier
+from sklearn.feature_extraction.text import TfidfVectorizer
 
-emb = scibert.encode(grant_texts)          # SciBERT embeddings
-clf = xgb.XGBClassifier(n_estimators=400)
-clf.fit(emb, funded)                       # 9,200+ records
+X = vectorizer.transform([title + ". " + abstract])  # TF-IDF, 1000 feats
+p = model.predict_proba(X)[0][1]                     # RandomForest
 
-# explain every funding decision
-explainer = shap.TreeExplainer(clf)
-shap_values = explainer.shap_values(emb)   # stakeholder-defensible
-# funding-decision accuracy: 76.8%` },
+# hand-written heuristic boosts (rule-based, transparent)
+p += 0.15 * has_publications
+p += 0.10 * (1 - exp(-0.3 * successful_grants))
+p += 0.20 * abstract_quality + 0.10 * funding_fit
+final = min(max(p, 0.0), 1.0)   # verdict: VERY HIGH / HIGH / MODERATE / LOW` },
       { title:"Results", body:[
-        "<em>76.8% funding-decision accuracy</em> across 9,200+ grant records — with every prediction backed by a transparent, stakeholder-defensible explanation." ] }
+        "Prediction logic ported verbatim from the original app — <em>20/20 exact parity</em> against the original code on a fixed test set — and now live on Vercel with projects stored in a hosted Turso database instead of a per-container SQLite file that reset on every sleep." ] }
     ]
   },
   "papermind": {
