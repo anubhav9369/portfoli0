@@ -265,27 +265,27 @@ shap_values = explainer.shap_values(emb)   # stakeholder-defensible
     role: "ML Engineer",
     built: "Mar 2026",
     updated: "2026",
-    visit: "https://research-paper--app.streamlit.app/",
+    visit: "https://papermind-vercel-anubhav9369s-projects.vercel.app/",
     source: "https://github.com/anubhav9369",
     cover: "proj-papermind-cover.png",
-    tech: ["LLaMA 3.1","Groq","Pinecone","Sentence-Transformers","PyMuPDF","Streamlit"],
+    tech: ["Gemini 3.5 Flash-Lite","Gemini Embeddings","Next.js","Vercel","Pinecone","PyMuPDF"],
     sections: [
       { title:"Why I Built This", body:[
         "LLMs are confident even when they're wrong. For research, that's dangerous — you need answers that are <em>grounded in the source</em>, with a way to verify them.",
         "PaperMind was my attempt at a research assistant you can actually trust." ], img:"proj-papermind-1.png" },
       { title:"How It Works", body:[
-        "The pipeline runs semantic chunking → 384-dim <em>Sentence-Transformer</em> embeddings → <em>Pinecone</em> vector search → top-5 grounded context → <em>LLaMA 3.1 via Groq</em>.",
-        "A live <em>Streamlit</em> app exposes chunk-score transparency, so you can see exactly which passages grounded each answer — confirming retrieval quality in production." ], file:"rag_pipeline.py", code:`chunks = semantic_chunk(pdf_text)          # PyMuPDF
-vecs = embedder.encode(chunks)             # 384-dim vectors
+        "The pipeline runs semantic chunking → 384-dim <em>Gemini</em> embeddings → <em>Pinecone</em> vector search → top-5 grounded context → <em>Gemini 3.5 Flash-Lite</em> answers.",
+        "A live <em>Vercel</em> app exposes chunk-score transparency, so you can see exactly which passages grounded each answer — confirming retrieval quality in production. Upload a paper, get a structured summary, then ask questions, browse its figures, or run semantic search." ], file:"rag_pipeline.py", code:`chunks = chunk_text(pdf_text)              # 500 words, 100 overlap
+vecs = gemini_embed(chunks)                # gemini-embedding-001, 384-dim
 index.upsert(zip(ids, vecs))               # Pinecone
 
 def answer(question):
-    ctx = index.query(embedder.encode(question), top_k=5)
+    ctx = index.query(gemini_embed(question), top_k=5)
     prompt = build_prompt(question, ctx)   # top-5 grounded context
-    reply = groq.chat("llama-3.1-70b", prompt)
+    reply = gemini.chat("gemini-3.5-flash-lite", prompt)
     return reply, ctx.scores               # chunk-score transparency` },
       { title:"Results", body:[
-        "A zero-setup research assistant that measurably reduces hallucination versus a prompt-only baseline, with grounded, verifiable answers." ] }
+        "A zero-setup research assistant that measurably reduces hallucination versus a prompt-only baseline, with grounded, verifiable answers — now on Vercel with no Streamlit sleep delays." ] }
     ]
   },
   "spendly": {
