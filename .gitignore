@@ -6,3 +6,5 @@
 
 # Backups
 index.backup.html
+.vercel
+.env*
