@@ -1,68 +1,55 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="480" height="480">
-  <!-- Cartoon ink avatar of Anubhav, traced from his ChatGPT portrait and simplified. -->
+  <!-- Cartoon ink avatar of Anubhav: big wavy hair, wire glasses, full beard, wide smile. -->
   <rect width="240" height="240" fill="#fff"/>
-  <!-- shirt (dark, open collar) -->
-  <path fill="#0A0C10" d="M72 240L75 196C80 193 85 191 89 190L96 218L105 240Z"/>
-  <path fill="#0A0C10" d="M136 240L160 206L168 184L175 187L176 240Z"/>
+  <!-- dark shirt with an open collar -->
+  <path fill="#0A0C10" d="M84 204L104 199L120 230L136 199L156 204L152 240H88Z"/>
+  <path fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" d="M104 199L97 214L110 216M136 199L143 214L130 216" opacity=".8"/>
   <g fill="none" stroke="#0A0C10" stroke-linecap="round" stroke-linejoin="round">
     <!-- blazer -->
-    <path d="M0 226C26 212 52 202 76 196" stroke-width="2.2"/>
-    <path d="M174 186C196 198 220 210 240 220" stroke-width="2.2"/>
-    <path d="M75 197L70 240M176 188L182 240" stroke-width="1.6"/>
-    <path d="M182 196L196 240" stroke-width="1.4"/>
+    <path d="M18 240c8-22 34-32 68-37" stroke-width="2.2"/>
+    <path d="M222 240c-8-22-34-32-68-37" stroke-width="2.2"/>
+    <path d="M86 203l-6 12 10 4-4 21M154 203l6 12-10 4 4 21" stroke-width="1.6"/>
+    <path d="M62 214c4 8 6 16 6 26M178 214c-4 8-6 16-6 26" stroke-width="1.3"/>
     <!-- neck -->
-    <path d="M83 172L88 194M168 176L170 186" stroke-width="2"/>
-    <path d="M102 206C108 214 118 222 124 226" stroke-width="1.1" opacity=".5"/>
+    <path d="M105 186l-1 14M135 186l1 14" stroke-width="2"/>
+    <path d="M112 210c4 3 12 3 16 0" stroke-width="1" opacity=".4"/>
     <!-- ears -->
-    <path d="M73 115C63 109 54 113 56 125C58 137 63 148 74 152" stroke-width="2.2"/>
-    <path d="M70 124C64 122 62 128 64 134C66 139 69 140 71 139" stroke-width="1.4"/>
-    <path d="M172 108C180 104 184 112 182 122C180 134 177 142 170 146" stroke-width="2.2"/>
-    <path d="M175 116C178 118 178 126 176 130" stroke-width="1.4"/>
-    <!-- face sides between hair and beard -->
-    <path d="M75 108C74 118 74 126 75 134M171 104C172 114 172 124 171 134" stroke-width="2"/>
+    <path d="M81 117c-9-4-13 4-11 13s6 15 12 14" stroke-width="2.1"/>
+    <path d="M78 124c-3-1-5 2-4 6s3 6 5 5" stroke-width="1.3"/>
+    <path d="M159 117c9-4 13 4 11 13s-6 15-12 14" stroke-width="2.1"/>
+    <path d="M162 124c3-1 5 2 4 6s-3 6-5 5" stroke-width="1.3"/>
   </g>
   <!-- hair: big, wavy, swept up and back -->
-  <path fill="#0A0C10" d="M58.8 113.6C48.8 106.2 39.5 96.8 47.8 88.7L44.0 96.3C38.4 85.3 34.8 69.1 46.0 66.0L39.6 70.4C42.9 58.5 38.7 41.8 50.2 43.4L42.1 45.4C47.4 34.2 56.5 26.8 68.1 27.8L60.1 30.0C65.6 18.9 77.8 14.2 88.8 18.0L81.1 17.5C91.5 10.7 105.0 0.1 107.2 11.5L107.2 11.5C114.5 2.6 125.6 3.9 134.4 12.4L126.0 13.4C136.6 8.7 148.5 10.4 155.9 20.2L147.6 19.5C158.8 16.6 162.4 28.6 174.7 29.5L168.8 34.3C174.2 24.1 174.4 46.0 185.9 50.5L180.0 50.6C191.3 48.4 197.8 60.7 197.6 73.0L192.5 66.9C201.9 73.5 192.9 83.9 188.5 95.4L187.7 88.3C191.0 99.3 184.8 106.8 174.2 113.0L170.0 110.8L167.2 108.8L163.0 90.0L156.0 82.8L152.0 74.2L147.0 68.0L137.0 63.8L108.5 62.2L95.8 65.2L88.8 70.8L81.2 85.5L75.2 102.8L73.0 116.0L69.8 116.8L60.5 110.8Z"/>
-  <g fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" opacity=".85">
-    <path d="M104 64C97 52 101 39 114 33C121 30 127 33 125 38"/>
-    <path d="M119 62C118 49 127 39 140 37C147 36 151 40 148 44"/>
-    <path d="M135 63C140 53 150 48 162 49C168 50 170 55 166 58"/>
-    <path d="M150 70C158 63 170 62 179 68"/>
-    <path d="M161 84C171 80 182 85 186 94"/>
-    <path d="M90 72C82 62 82 48 92 40C97 37 101 39 100 43"/>
-    <path d="M77 88C67 78 65 64 73 54"/>
-    <path d="M65 104C57 96 55 84 59 74"/>
-    <path d="M169 99C176 100 181 106 181 113"/>
-    <path d="M86 24C80 25 74 29 71 34M155 31C161 32 166 35 168 39M52 52C48 55 46 60 46 64M190 62C193 66 194 71 193 76"/>
+  <path fill="#0A0C10" d="M80 130C77 124 74 120 67.4 118.9Q60.3 119.0 61.1 87.5Q51.8 84.2 68.5 57.4Q62.2 49.8 90.1 35.3Q88.6 25.5 120.0 27.1Q152.3 23.8 149.9 35.3Q179.4 48.8 171.5 57.4Q188.2 84.2 178.9 87.5Q179.7 119.0 172.6 118.9C166 120 163 124 160 130C160 120 159 110 157 101C154 90 146 83 136 82C130 81 125 83 121 87C116 82 106 80 97 84C89 88 84 97 83 108C82 116 82 122 80 130Z"/>
+  <g fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" opacity=".88">
+    <path d="M104 82C97 68 100 54 112 44"/><path d="M119 84C117 68 123 54 136 46"/><path d="M134 82C139 70 150 62 164 61"/>
+    <path d="M92 88C84 77 82 63 89 51"/><path d="M147 87C156 81 167 80 175 85"/><path d="M84 100C75 93 70 82 72 70"/>
+    <path d="M155 99C163 96 171 98 176 104"/><path d="M98 40C104 35 112 33 119 35"/><path d="M142 36C150 36 158 40 162 46"/>
   </g>
-  <!-- beard + moustache -->
-  <path fill="#0A0C10" fill-rule="evenodd" d="M68.5 128.8C67.6 129.8 69.7 128.0 71.0 132.5C72.3 137.0 72.9 139.7 73.2 145.5C73.5 151.3 70.1 147.4 72.0 154.2C73.9 161.0 73.4 162.0 80.5 171.0C87.6 180.0 89.1 181.2 98.5 188.0C107.9 194.8 106.9 193.3 115.8 196.5C124.7 199.7 124.2 200.3 132.0 200.0C139.8 199.7 139.9 198.0 145.2 195.5C150.5 193.0 146.5 196.1 152.0 190.8C157.5 185.5 161.2 181.8 166.0 175.5C170.8 169.2 167.5 175.3 170.0 167.0C172.5 158.7 174.4 153.3 175.5 144.5C176.6 135.7 175.1 136.6 174.2 134.0C173.3 131.4 173.9 130.7 172.2 134.8C170.5 138.9 171.0 143.1 167.8 149.2C164.6 155.3 162.5 155.4 160.2 157.5C157.9 159.6 159.4 160.1 159.0 157.2C158.6 154.3 159.5 150.3 158.8 146.5C158.1 142.7 159.6 144.5 156.2 142.8C152.8 141.1 150.4 142.2 146.0 140.2C141.6 138.2 142.2 136.6 139.8 135.2C137.4 133.8 139.3 134.5 137.0 135.0C134.7 135.5 135.0 136.9 131.2 137.2C127.4 137.5 127.6 135.0 122.8 136.2C118.0 137.4 117.8 139.9 113.2 141.8C108.6 143.7 109.0 140.9 105.5 143.2C102.0 145.5 101.5 146.0 100.0 150.5C98.5 155.0 100.7 157.2 100.0 160.2C99.3 163.2 100.2 162.4 97.5 161.8C94.8 161.2 94.7 161.7 90.0 157.8C85.3 153.9 83.5 151.7 79.8 147.0C76.1 142.3 77.7 144.9 76.2 140.0C74.7 135.1 76.3 131.8 74.2 128.8C72.1 125.8 69.4 127.8 68.5 128.8Z"/>
+  <!-- beard + moustache, joined to the sideburns -->
+  <path fill="#0A0C10" d="M80 128C78 158 88 184 106 194C114 199 126 199 134 194C152 184 162 158 160 128C158 140 154 146 148 148C142 143 134 140 126 141C124 141 122 142 120 143C118 142 116 141 114 141C106 140 98 143 92 148C86 146 82 140 80 128Z"/>
+  <!-- wide smile with teeth -->
+  <path fill="#fff" stroke="#0A0C10" stroke-width="1.6" stroke-linejoin="round" d="M101 154C110 157 130 157 139 154C136 163 129 168 120 168C111 168 104 163 101 154Z"/>
+  <path fill="none" stroke="#0A0C10" stroke-width="1" stroke-linecap="round" d="M104 158.5C112 160.5 128 160.5 136 158.5" opacity=".5"/>
+  <path fill="#fff" d="M110 171c6 3 14 3 20 0-4 4-16 4-20 0z"/>
   <g fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".5">
-    <path d="M86 150c3 8 7 15 12 20"/><path d="M164 150c-3 8-7 15-12 20"/><path d="M128 184v8"/>
+    <path d="M89 162c2 8 6 14 11 18"/><path d="M151 162c-2 8-6 14-11 18"/><path d="M120 182v8"/>
   </g>
-  <!-- lower lip + chin skin, with soul patch notch -->
-  <path fill="#fff" d="M113 151C119 159 141 159 149 150C148 158 144 164 138 166C135 164.5 133 164 131 164C129 164 127 164.5 124 166C118 164 114 158 113 151Z"/>
-  <!-- smile with teeth -->
-  <path fill="#fff" stroke="#0A0C10" stroke-width="1.7" stroke-linejoin="round" d="M110 148C120 151 140 151 152 146C148 155 140 159 131 159C121 159 114 155 110 148Z"/>
-  <path fill="none" stroke="#0A0C10" stroke-width="1" stroke-linecap="round" d="M124 151.5V157M137 151V157" opacity=".45"/>
-  <path fill="none" stroke="#0A0C10" stroke-width="1.4" stroke-linecap="round" d="M121 161.5C127 163.5 136 163.5 141 161"/>
   <g fill="none" stroke="#0A0C10" stroke-linecap="round" stroke-linejoin="round">
-    <!-- brows: thick, slightly arched -->
-    <path d="M88 101C96 95 110 93 122 97" stroke-width="4.2"/>
-    <path d="M135 96C145 92 156 92 164 97" stroke-width="4.2"/>
-    <!-- glasses: thin wire, soft panto lenses -->
-    <path d="M86 108C86 101 90 99 97 99H114C121 99 123 102 122 109C121 121 116 129 105 130C93 130 87 122 86 108Z" stroke-width="1.8"/>
-    <path d="M134 106C134 100 137 97 144 97H162C168 97 171 100 170 107C169 118 164 126 153 127C141 127 135 119 134 106Z" stroke-width="1.8"/>
-    <path d="M122 105C126 101 130 101 134 104" stroke-width="1.8"/>
-    <path d="M86 106L70 110M170 103L175 103" stroke-width="1.6"/>
-    <!-- eyes: almond, smiling, glancing right -->
-    <path d="M95.5 113.5C100 108 109 107.5 115 111.5C110 116 101 117 95.5 113.5Z" stroke-width="1.9"/>
-    <path d="M141 110.5C146 105.5 154 105 160 108.5C155 113 146 114 141 110.5Z" stroke-width="1.9"/>
-    <path d="M98 119c4 1.6 9 1.4 13-.6M144 116c4 1.4 9 1.2 13-.8" stroke-width="1" opacity=".55"/>
-    <!-- nose -->
-    <path d="M125 111C125 118 122 124 119 128C116 133 120 136 124 134" stroke-width="1.8"/>
-    <path d="M124 134C127 137 133 137 136 134C140 136 143 132 140 128" stroke-width="1.8"/>
+    <!-- brows: thick and fairly straight -->
+    <path d="M88 108c7-4 16-5 24-2" stroke-width="4"/>
+    <path d="M128 106c8-3 17-2 24 2" stroke-width="4"/>
+    <!-- thin wire glasses, soft square lenses -->
+    <path d="M86 117c0-4 2-6 6-6h18c4 0 6 2 6 6v6c0 8-5 13-13 13h-4c-8 0-13-5-13-13z" stroke-width="1.7"/>
+    <path d="M124 117c0-4 2-6 6-6h18c4 0 6 2 6 6v6c0 8-5 13-13 13h-4c-8 0-13-5-13-13z" stroke-width="1.7"/>
+    <path d="M116 117c2.5-2.6 5.5-2.6 8 0" stroke-width="1.7"/>
+    <path d="M86 116l-6-1M154 116l6-1" stroke-width="1.5"/>
+    <path d="M93 125c4-3.6 12-3.6 16 0M131 125c4-3.6 12-3.6 16 0" stroke-width="2"/>
+    <path d="M95 131c3 1.6 9 1.6 12 0M133 131c3 1.6 9 1.6 12 0" stroke-width="1.1" opacity=".55"/>
   </g>
-  <clipPath id="eL"><path d="M95.5 113.5C100 108 109 107.5 115 111.5C110 116 101 117 95.5 113.5Z"/></clipPath><circle cx="108.6" cy="112" r="3.6" fill="#0A0C10" clip-path="url(#eL)"/>
-  <clipPath id="eR"><path d="M141 110.5C146 105.5 154 105 160 108.5C155 113 146 114 141 110.5Z"/></clipPath><circle cx="154" cy="109.4" r="3.6" fill="#0A0C10" clip-path="url(#eR)"/>
+  <circle cx="101" cy="126.2" r="3" fill="#0A0C10"/><circle cx="139" cy="126.2" r="3" fill="#0A0C10"/>
+  <g fill="none" stroke="#0A0C10" stroke-linecap="round" stroke-linejoin="round">
+    <!-- nose: rounded tip -->
+    <path d="M121 124c0 6-2 11-5 15c-2 3 0 6 4 5c2 1.6 5 1.6 7 0c3 .6 5-1.8 3-4.6" stroke-width="1.8"/>
+  </g>
 </svg>

@@ -210,8 +210,8 @@
 
   /* ═══ FRAME 04 · OUTSIDE THE GRID — draggable polaroids that flip ═══ */
   const PHOTOS=[
-    {src:'podium',x:70,y:70,w:250,r:-4,ar:'4/5',pos:'50% 45%',cap:'on the mic',when:'on stage',back:'Mic in hand. The list said: speak at a conference. ✓'},
-    {src:'hills',x:370,y:30,w:232,r:3,ar:'3/4',cap:'the hills',when:'the himalayas',back:'A multi-day trek that forces full disconnection. ✓'},
+    {src:'podium',x:70,y:70,w:250,r:-4,ar:'4/5',pos:'50% 45%',cap:'at DTTC, DRDO',when:'lucknow · 19 nov 2026',back:'Addressing the MSME Meet at DTTC, DRDO Lucknow, for ShieldNex Aerospace: satellite intelligence.'},
+    {src:'hills',x:370,y:30,w:232,r:3,ar:'3/4',cap:'13,000 ft',when:'madhyamaheshwar · oct 2026',back:'Madhyamaheshwar, up to 13,000 ft. A multi-day Himalayan trek with full disconnection. ✓'},
     {src:'run',x:650,y:96,w:200,r:-2,ar:'2/3',pos:'50% 60%',cap:'22.04 km',when:'strava · 22 oct 2026',back:'Half marathon ✓ 22.04 km · 6:47 /km · 2h 29m · 187 m of climbing.',tape:'blue'},
     {src:'desk',x:884,y:44,w:196,r:4,ar:'3/4',pos:'50% 70%',cap:'the night shift',when:'the desk',back:'Lamp on, coffee out, papers open.'},
     {src:'suit',x:64,y:540,w:228,r:3,ar:'4/5',pos:'50% 25%',cap:'suited up',when:'mirror check',back:'Blazer on. It happens.',tape:'blue'},
@@ -252,7 +252,7 @@
   const BUCKET=[
     ['Tinker / dabble',[[1,'Restore something old and ride it daily','father’s old bike, rebuilt & running'],[0,'Learn to cook one cuisine end-to-end'],[0,'Learn flute well enough to play something beautiful at 2 AM'],[0,'Get good at billiards'],[0,'Shoot a short film, raw and unscripted'],[0,'Hold a freestanding handstand']]],
     ['Learn',[[1,'50 push-ups in a row','clean reps, chest to floor'],[1,'Do a one-hand pull-up','grip, grit, gravity'],[1,'Run a 10K','legs earned it'],[1,'Run a half marathon','22.04 km · 22 Oct 2026'],[0,'Run a full marathon'],[0,'Read 20+ books in a year'],[0,'Study philosophy seriously'],[0,'Learn enough of 3 languages to hold a conversation'],[0,'Meditate for 30 days straight'],[0,'Learn to swim properly']]],
-    ['Wander',[[1,'Live like a local in one city for a month','Jaipur · 20+ days · no itinerary'],[1,'Study far from home','Chennai, 1,800 km from Lucknow'],[0,'Solo trip with zero fixed plan'],[1,'Multi-day Himalayan trek, full disconnection','Madhyamaheshwar · Oct 2026'],[0,'Spend a month writing from a foreign city'],[1,'Camp under the stars and go stargazing','camped + stargazed'],[0,'Skydive from 13,000 feet']]],
+    ['Wander',[[1,'Live like a local in one city for a month','Jaipur · 20+ days · no itinerary'],[1,'Study far from home','Chennai, 1,800 km from Lucknow'],[0,'Solo trip with zero fixed plan'],[1,'Multi-day Himalayan trek, full disconnection','Madhyamaheshwar · 13,000 ft · Oct 2026'],[0,'Spend a month writing from a foreign city'],[1,'Camp under the stars and go stargazing','camped + stargazed'],[0,'Skydive from 13,000 feet']]],
     ['Build',[[1,'Deploy a production ML system','done ×5'],[1,'Build a mobile app','Spendly, React Native'],[1,'Create a portfolio website','you’re on it'],[0,'Publish a book'],[0,'Publish a peer-reviewed research paper'],[0,'Build a SaaS that earns while I sleep','FrameFinder · live Oct 2026'],[1,'Speak at a conference','ICNCS 2025 · VIT Chennai']]],
   ];
   function punch(){
@@ -281,7 +281,7 @@
       {id:'w2',t:2026.36,y:368,ref:'W2 · intern',yr:'2026–',title:'CDAC India',sub:'ML Engineer intern',where:'ML Engineer intern · May 2026 – present',pts:['Automating ML pipelines','Integrating the Q-Arunayaa Build workspace into QTelescope (Nov 2026)']},
       {id:'w3',t:2026.45,y:446,ref:'W3 · engineer',yr:'2026–',title:'ShieldNex',sub:'GIS & data pipelines',where:'GIS & data pipeline engineer · Jun 2026 – present',pts:['Geospatial pipelines for a defence startup','Under India’s IN-SPACe NGP 2024 programme']},
       {id:'l1',t:2024.6,y:756,ref:'L1 · move',yr:'2024',title:'Lucknow → Chennai',sub:'1,800 km from home',where:'2024 · for the M.Sc.',pts:['Study far from home ✓','1,800 km from Lucknow'],life:1},
-      {id:'l2',t:2026.72,y:756,ref:'L2 · trek',yr:'Oct 2026',title:'Madhyamaheshwar',sub:'Himalayan trek',where:'Himalayan trek · Oct 2026',pts:['Multi-day trek, full disconnection ✓'],life:1},
+      {id:'l2',t:2026.72,y:756,ref:'L2 · trek',yr:'Oct 2026',title:'Madhyamaheshwar',sub:'Himalayan trek · 13,000 ft',where:'Himalayan trek · Oct 2026',pts:['Multi-day trek, full disconnection ✓','Up to 13,000 ft'],life:1},
       {id:'now',t:2026.99,x:2400,y:406,ref:'now',yr:'Dec 2026',title:'Open to work',sub:'DS / ML Engineer roles',where:'Data Scientist / ML Engineer roles',pts:['Full-time roles, research collaborations and interesting builds','anubhavverma9369@gmail.com'],now:1,link:'mailto:anubhavverma9369@gmail.com'},
     ];
     const MONTH={'Jan':0,'Feb':1,'Mar':2,'Apr':3,'May':4,'Jun':5,'Jul':6,'Aug':7,'Sep':8,'Oct':9,'Nov':10,'Dec':11};
