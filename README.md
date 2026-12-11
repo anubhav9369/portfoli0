@@ -31,7 +31,7 @@ hello and flies into the profile photo.
 | `assets/js/drawings.js` | The SVG system drawings on the four sheets |
 | `assets/js/home.js` | Home interactions: intro, cube, staff, sheets, builds, polaroids (`PHOTOS`), bucket list (`BUCKET`), journey (`journeyNodes`), achievements (`CHECKS`) |
 | `assets/js/chrome.js` | Shared chrome: rulers, minimap, clock/weather, frame counter, chatbot (`KB`), footer drawing |
-| `assets/img/avatar.svg` | Placeholder ink avatar (see below) |
+| `assets/img/avatar.webp`, `avatar-sm.webp` | Ink avatar (from ChatGPT), cropped square; the small one is for the chat bar |
 | `assets/img/photos/` | Polaroid photos (webp, ≤900px) |
 | `assets/img/work/` | Project covers, screenshots, live captures and video loops |
 | `Anubhav_Verma_DataScience.pdf` | Résumé linked from the site |
@@ -40,9 +40,8 @@ The old root-level images (`proj-*.png`, `me.png`, `code.jpeg`, `travel.jpeg`,
 `lift.png`) and the two mp3 files are no longer used by the site.
 
 ## Common edits
-- **Swap in the real avatar:** save it as `assets/img/avatar.png`, then replace
-  `assets/img/avatar.svg` with `assets/img/avatar.png` in `index.html` (hero `<img>`)
-  and in `assets/js/chrome.js` (`window.AVATAR`).
+- **Replace the avatar:** overwrite `assets/img/avatar.webp` (640×640) and
+  `assets/img/avatar-sm.webp` (256×256) with a new square crop, face centred.
 - **Add a testimonial:** add an entry to `CHECKS` in `assets/js/home.js` with the
   quote in `body`, the person in `by` / `role`, and a short `note` for the table.
 - **Add or move a project:** edit `assets/js/projects.js` and `ORDER`. A sheet
