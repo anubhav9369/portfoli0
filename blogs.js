@@ -2,7 +2,7 @@
    window.fetchPosts()                 → Promise<{tech:[], personal:[]}>  (sorted: most liked first)
    window.renderRegister(host, opts)   → renders the "drawing register" list
         opts: { limit:number|null, peek:HTMLElement (floating cover preview) }
-   Source: dev.to RSS (list + tags), enriched per article (cover, read time, reactions). */
+   Source: the dev.to articles API (one request), RSS as fallback. */
 (function(){
   const USERNAME = 'anubhav_verma_c15696e7d7b';
   // Tags that route a post into "Off the clock" (personal)
@@ -10,37 +10,38 @@
 
   const esc = s => (s||'').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const fmtDate = iso => { try { return new Date(String(iso).replace(' ','T')).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'}); } catch(e){ return ''; } };
-  const slugOf = u => { try { return u.split('?')[0].replace(/\/$/,'').split('/').pop(); } catch(e){ return u; } };
   const readTime = html => { const t=(html||'').replace(/<[^>]+>/g,' ').trim(); const w=t?t.split(/\s+/).length:0; return Math.max(1,Math.round(w/200)); };
 
   let cache = null;
+  const KEY = 'av_posts_v2';
+  const fromApi = a => ({
+    title:a.title, url:a.url, date:a.published_at||a.published_timestamp, desc:a.description||'',
+    tags:(a.tag_list||[]).map(t=>String(t).toLowerCase()),
+    cover:a.cover_image||a.social_image||'', read:a.reading_time_minutes, likes:a.public_reactions_count||0 });
+  /* One request to the dev.to list API returns title, tags, cover, read time and reactions for every post.
+     (The old per-post lookups got rate-limited by dev.to, which left some covers empty.)
+     RSS is only a fallback if the API is down. Results are cached for the session. */
   window.fetchPosts = function(){
     if(cache) return cache;
-    const rssUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(`https://dev.to/feed/${USERNAME}`);
+    try { const c = JSON.parse(sessionStorage.getItem(KEY)||'null'); if(c && Date.now()-c.at < 6e5) return (cache = Promise.resolve(c.data)); } catch(e){}
     const apiList = `https://dev.to/api/articles?username=${USERNAME}&per_page=30`;
-    const enrich = posts => Promise.all(posts.map(p =>
-      fetch(`https://dev.to/api/articles/${USERNAME}/${p.slug}`).then(r => r.ok ? r.json() : null)
-        .then(a => { if(a){ p.cover=a.cover_image||''; p.read=a.reading_time_minutes||p.read; p.likes=a.public_reactions_count||0; } return p; })
-        .catch(() => p)));
-    cache = fetch(rssUrl).then(r => r.json()).then(rss => {
-      if(rss && rss.status === 'ok' && Array.isArray(rss.items) && rss.items.length){
-        return enrich(rss.items.map(it => ({
-          title: it.title, url: it.link, date: it.pubDate,
-          desc: (it.description || it.content || '').replace(/<[^>]+>/g,'').trim(),
-          tags: (it.categories || []).map(t => t.toLowerCase()),
-          slug: slugOf(it.link), cover:'', read: readTime(it.content || it.description), likes: 0 })));
-      }
-      return fetch(apiList).then(r => r.json()).then(api => Array.isArray(api) ? api.map(a => ({
-        title:a.title, url:a.url, date:a.published_at||a.published_timestamp, desc:a.description||'',
-        tags:(a.tag_list||[]).map(t=>t.toLowerCase()), cover:a.cover_image||'', read:a.reading_time_minutes, likes:a.public_reactions_count||0 })) : []);
-    }).catch(() => fetch(apiList).then(r=>r.json()).then(api => Array.isArray(api)?api.map(a=>({title:a.title,url:a.url,date:a.published_at,desc:a.description||'',tags:(a.tag_list||[]).map(t=>t.toLowerCase()),cover:a.cover_image||'',read:a.reading_time_minutes,likes:a.public_reactions_count||0})):[]).catch(()=>[]))
-    .then(posts => {
-      const tech=[], personal=[];
-      (posts||[]).forEach(p => (p.tags.some(t => PERSONAL_TAGS.includes(t)) ? personal : tech).push(p));
-      const byLikes = (a,b) => (b.likes - a.likes) || (new Date(b.date) - new Date(a.date));
-      tech.sort(byLikes); personal.sort(byLikes);
-      return { tech, personal };
-    });
+    const rssUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(`https://dev.to/feed/${USERNAME}`);
+    cache = fetch(apiList).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(api => Array.isArray(api) && api.length ? api.map(fromApi) : Promise.reject())
+      .catch(() => fetch(rssUrl).then(r => r.json()).then(rss => (rss && Array.isArray(rss.items) ? rss.items : []).map(it => {
+        const img = (it.content||it.description||'').match(/<img[^>]+src="([^"]+)"/);
+        return { title: it.title, url: it.link, date: it.pubDate, desc: (it.description || '').replace(/<[^>]+>/g,'').trim(),
+          tags: (it.categories || []).map(t => t.toLowerCase()), cover: it.thumbnail || (img ? img[1] : ''), read: readTime(it.content || it.description), likes: 0 };
+      })).catch(() => []))
+      .then(posts => {
+        const tech=[], personal=[];
+        (posts||[]).forEach(p => (p.tags.some(t => PERSONAL_TAGS.includes(t)) ? personal : tech).push(p));
+        const byLikes = (a,b) => (b.likes - a.likes) || (new Date(b.date) - new Date(a.date));
+        tech.sort(byLikes); personal.sort(byLikes);
+        const data = { tech, personal };
+        if(tech.length || personal.length){ try { sessionStorage.setItem(KEY, JSON.stringify({at:Date.now(), data})); } catch(e){} }
+        return data;
+      });
     return cache;
   };
 
@@ -60,10 +61,11 @@
     return window.fetchPosts().then(({tech, personal}) => {
       host.innerHTML = `<div class="reg-group"><span>tech & ai · ml, deep learning, the things I build & break</span><span>${tech.length}</span></div>${rows(tech,'W',limit)}
         <div class="reg-group"><span>off the clock · essays, my pov, everything non-tech</span><span>${personal.length}</span></div>${rows(personal,'E',limit)}`;
+      [...tech, ...personal].forEach(p => { if(p.cover){ const i = new Image(); i.src = p.cover; } });   // warm the hover previews
       if(peek && matchMedia('(hover:hover)').matches){
         host.querySelectorAll('.reg-row').forEach(r => {
           r.addEventListener('mouseenter', () => { const c=r.dataset.cover; peek.innerHTML = c ? `<img src="${c}" alt="">` : `<div class="ph">${r.dataset.l}</div>`; peek.classList.add('on'); });
-          r.addEventListener('mousemove', e => { peek.style.left = (e.clientX + 140) + 'px'; peek.style.top = e.clientY + 'px'; });
+          r.addEventListener('mousemove', e => { const x = e.clientX + 150 > innerWidth - 120 ? e.clientX - 150 : e.clientX + 150; peek.style.left = x + 'px'; peek.style.top = Math.max(90, e.clientY - 84) + 'px'; });
           r.addEventListener('mouseleave', () => peek.classList.remove('on'));
         });
       }

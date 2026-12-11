@@ -66,10 +66,15 @@ body.has-cursor .ru-mark,body.has-cursor .ru-val{opacity:1}
 .minimap{position:fixed;top:34px;right:30px;width:96px;z-index:41;opacity:0;transition:opacity .5s;cursor:pointer;user-select:none}
 .minimap.on{opacity:1}
 .mm-page{position:relative;background:#fff;border:1px solid var(--hair);border-radius:3px;box-shadow:0 8px 24px -14px rgba(16,20,28,.25);overflow:hidden}
-.mm-page i{position:absolute;display:block;background:#E9ECEF;border-radius:1px}
-.mm-page i.t{background:#C9CDD3}
-.mm-page i.h{background:var(--ink);opacity:.75}
-.mm-page img{position:absolute;object-fit:cover;border-radius:1px;filter:saturate(.7)}
+.mm-shot{position:absolute;left:0;top:0;transform-origin:0 0;pointer-events:none}
+.mm-shot .page{opacity:1!important}
+.mm-shot [data-rv]{opacity:1!important;transform:none!important;transition:none!important}
+.mm-shot .pol[data-rv]{transform:rotate(var(--r,0deg))!important}
+.mm-shot .sheet-panel:first-child{opacity:1;visibility:visible}
+.mm-shot .sheet-panel .draw{stroke-dashoffset:0!important;animation:none!important}
+.mm-shot .sheet-panel .fadein{opacity:1!important;animation:none!important}
+.mm-shot *{animation-play-state:paused!important}
+.mm-view{z-index:2}
 .mm-view{position:absolute;left:-1px;right:-1px;border:1px solid var(--ink);border-radius:2px;background:rgba(44,91,255,.05);transition:top .08s linear}
 .mm-label{position:absolute;right:calc(100% + 10px);top:110px;writing-mode:vertical-rl;font:10px/1 var(--hand);letter-spacing:.2em;text-transform:uppercase;color:var(--ink);white-space:nowrap}
 .mm-label b{display:block;font-weight:400;color:var(--muted);margin-bottom:8px;writing-mode:horizontal-tb}
@@ -409,7 +414,7 @@ body.has-cursor .ru-mark,body.has-cursor .ru-val{opacity:1}
 .feature blockquote{margin:0;font:400 19px/29px var(--sans);color:var(--ink2);min-height:120px}
 .feature blockquote mark{background:linear-gradient(transparent 55%,#FDE9A6 55%);color:inherit;padding:0 1px}
 .feature .who{display:flex;align-items:center;gap:12px;margin-top:22px}
-.feature .who .seal{width:42px;height:42px;border-radius:50%;border:1.2px solid var(--ink);display:grid;place-items:center;font:600 13px/1 var(--sans)}
+.feature .who .seal{width:42px;height:42px;border-radius:50%;border:1.2px solid var(--ink);display:grid;place-items:center;font:600 10.5px/1 var(--sans);letter-spacing:-.02em;flex:none}
 .feature .who b{display:block;font:600 15px/20px var(--sans)}
 .feature .who span{font:11px/16px var(--hand);letter-spacing:.1em;color:var(--muted)}
 .feature .sig{font:34px/1 var(--script);color:var(--g5);text-align:right;margin-top:14px;transform:rotate(-4deg)}

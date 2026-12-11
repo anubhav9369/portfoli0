@@ -92,7 +92,7 @@
     ['shap','SHAP','explainability'],['tree','XGBoost','gradient boosting'],['vec','Embeddings','384-d Gemini vectors'],
     ['next','Next.js','Vercel apps'],['ts','TypeScript','Clackr, Spendly'],['js','JavaScript','extensions, Farmaish'],
     ['git','Git','version control'],['fire','Firebase','auth for Spendly'],['term','Terminal','where the work happens'],
-    ['r','R','statistics'],['chart','Matplotlib','plots for every report'],['csv','Datasets','6,000 MRI scans, 50k+ articles'],['pin','Lucknow → Chennai','home base'],
+    ['r','R','statistics'],['chart','Matplotlib','plots for every report'],['csv','Datasets','6,000 MRI scans, 50k+ articles'],['pin','Lucknow','home base, for now'],
   ];
   function iconHTML(key){const v=I[key];if(v&&v.g)return `<span class="glyph">${v.g}</span>`;return `<svg viewBox="0 0 24 24">${v||''}</svg>`}
   function cube(){
@@ -210,9 +210,9 @@
 
   /* ═══ FRAME 04 · OUTSIDE THE GRID — draggable polaroids that flip ═══ */
   const PHOTOS=[
-    {src:'podium',x:70,y:70,w:250,r:-4,ar:'4/5',pos:'50% 45%',cap:'on the mic',when:'on stage',back:'The list said: speak at a conference. ✓ ICNCS 2025.'},
+    {src:'podium',x:70,y:70,w:250,r:-4,ar:'4/5',pos:'50% 45%',cap:'on the mic',when:'on stage',back:'Mic in hand. The list said: speak at a conference. ✓'},
     {src:'hills',x:370,y:30,w:232,r:3,ar:'3/4',cap:'the hills',when:'the himalayas',back:'A multi-day trek that forces full disconnection. ✓'},
-    {src:'run',x:650,y:96,w:200,r:-2,ar:'2/3',pos:'50% 60%',cap:'22.04 km',when:'strava',back:'22.04 km · 6:47 /km · 2h 29m · 187 m of climbing.',tape:'blue'},
+    {src:'run',x:650,y:96,w:200,r:-2,ar:'2/3',pos:'50% 60%',cap:'22.04 km',when:'strava · 22 oct 2026',back:'Half marathon ✓ 22.04 km · 6:47 /km · 2h 29m · 187 m of climbing.',tape:'blue'},
     {src:'desk',x:884,y:44,w:196,r:4,ar:'3/4',pos:'50% 70%',cap:'the night shift',when:'the desk',back:'Lamp on, coffee out, papers open.'},
     {src:'suit',x:64,y:540,w:228,r:3,ar:'4/5',pos:'50% 25%',cap:'suited up',when:'mirror check',back:'Blazer on. It happens.',tape:'blue'},
     {src:'ride',x:336,y:488,w:214,r:-3,ar:'3/4',pos:'50% 60%',cap:'morning//',when:'two wheels',back:'Morning rides, before the city is awake.'},
@@ -223,7 +223,7 @@
   ];
   const NOTES=[
     {x:648,y:40,r:-3,t:'1,800 km from home'},
-    {x:640,y:452,r:-2,t:'half-marathon distance. next: 42.',svg:'<svg width="40" height="40" style="left:-46px;top:-26px"><path d="M36 30c-6-4-14-12-16-24M20 6l-5 6M20 6l4 7"/></svg>'},
+    {x:640,y:452,r:-2,t:'half marathon ✓ next: 42.',svg:'<svg width="40" height="40" style="left:-46px;top:-26px"><path d="M36 30c-6-4-14-12-16-24M20 6l-5 6M20 6l4 7"/></svg>'},
     {x:70,y:938,r:-2,t:'life’s about balance.',cls:'big keep'},
     {x:700,y:948,r:-3,t:'next: a freestanding handstand'},
     {x:750,y:1050,r:-1,t:'I’m chasing range,<br>not just depth.',cls:'caps keep',svg:'<svg width="300" height="12" style="left:0;top:64px"><path d="M2 6c90-5 190-6 296-1"/></svg>'},
@@ -251,8 +251,8 @@
   /* punch list (bucket list) */
   const BUCKET=[
     ['Tinker / dabble',[[1,'Restore something old and ride it daily','father’s old bike, rebuilt & running'],[0,'Learn to cook one cuisine end-to-end'],[0,'Learn flute well enough to play something beautiful at 2 AM'],[0,'Get good at billiards'],[0,'Shoot a short film, raw and unscripted'],[0,'Hold a freestanding handstand']]],
-    ['Learn',[[1,'50 push-ups in a row','clean reps, chest to floor'],[1,'Do a one-hand pull-up','grip, grit, gravity'],[1,'Run a 10K','legs earned it'],[0,'Run a half marathon, then a full one'],[0,'Read 20+ books in a year'],[0,'Study philosophy seriously'],[0,'Learn enough of 3 languages to hold a conversation'],[0,'Meditate for 30 days straight'],[0,'Learn to swim properly']]],
-    ['Wander',[[1,'Live like a local in one city for a month','Jaipur · 20+ days · no itinerary'],[1,'Study far from home','Chennai, 1,800 km from Lucknow'],[0,'Solo trip with zero fixed plan'],[1,'Multi-day Himalayan trek, full disconnection','Madhyamaheshwar · Oct 2026'],[0,'Spend a month writing from a foreign city'],[0,'Camp solo under the stars'],[0,'Skydive from 13,000 feet']]],
+    ['Learn',[[1,'50 push-ups in a row','clean reps, chest to floor'],[1,'Do a one-hand pull-up','grip, grit, gravity'],[1,'Run a 10K','legs earned it'],[1,'Run a half marathon','22.04 km · 22 Oct 2026'],[0,'Run a full marathon'],[0,'Read 20+ books in a year'],[0,'Study philosophy seriously'],[0,'Learn enough of 3 languages to hold a conversation'],[0,'Meditate for 30 days straight'],[0,'Learn to swim properly']]],
+    ['Wander',[[1,'Live like a local in one city for a month','Jaipur · 20+ days · no itinerary'],[1,'Study far from home','Chennai, 1,800 km from Lucknow'],[0,'Solo trip with zero fixed plan'],[1,'Multi-day Himalayan trek, full disconnection','Madhyamaheshwar · Oct 2026'],[0,'Spend a month writing from a foreign city'],[1,'Camp under the stars and go stargazing','camped + stargazed'],[0,'Skydive from 13,000 feet']]],
     ['Build',[[1,'Deploy a production ML system','done ×5'],[1,'Build a mobile app','Spendly, React Native'],[1,'Create a portfolio website','you’re on it'],[0,'Publish a book'],[0,'Publish a peer-reviewed research paper'],[0,'Build a SaaS that earns while I sleep','FrameFinder · live Oct 2026'],[1,'Speak at a conference','ICNCS 2025 · VIT Chennai']]],
   ];
   function punch(){
@@ -273,16 +273,16 @@
       {id:'e2',t:2021.9,y:70,ref:'U2 · foundation',yr:'2021–24',title:'B.Sc. PCM',sub:'Dr. RML Avadh University',where:'Dr. RML Avadh University, Ayodhya · 2021 – 2024',pts:['Linear algebra, probability & statistics, quantum physics','CGPA 8.1'],span:[2021.5,2024.4]},
       {id:'e3',t:2024.6,y:70,ref:'U3 · uplevel',yr:'2024–26',title:'M.Sc. Data Science',sub:'VIT Chennai · CGPA 8.67',where:'VIT Chennai · 2024 – Aug 2026',pts:['ML, deep learning, NLP, big data analytics','CGPA 8.67, completed Aug 2026'],span:[2024.55,2026.62]},
       {id:'r0',t:2021,x:392,y:190,ref:'R1 · award',yr:'',title:'DST INSPIRE Scholar',sub:'Top 1% nationwide in STEM',where:'Department of Science & Technology, Govt. of India',pts:['Top 1% nationwide in STEM']},
-      {id:'r1',t:2024.1,y:190,ref:'R2 · hackathon',yr:'2024',title:'Shaastra, IIT Madras',sub:'Runner-up · competitive ML',where:'IIT Madras · 2024',pts:['Hackathon runner-up','Competitive ML']},
+      {id:'r1',t:2024.1,y:190,ref:'R2 · hackathon',yr:'2024',title:'Shaastra, IIT Madras',sub:'Hackathon · took part',where:'IIT Madras · 2024',pts:['Took part in the Shaastra hackathon','Competitive ML']},
       {id:'r3',t:2025.67,y:268,ref:'R3 · research',yr:'2025–26',title:'GDG VIT Chennai',sub:'AI/ML research & workshops',where:'Data Science Researcher · Sep 2025 – May 2026',pts:['AI/ML research, workshops and community'],span:[2025.67,2026.4]},
       {id:'r2',t:2025.98,y:190,ref:'R4 · paper',yr:'2025',title:'ICNCS 2025',sub:'Fake-news paper presented',where:'VIT Chennai · 2025',pts:['Presented my fake-news detection paper','The BERT extension, sheet A-02'],link:'project.html?p=misinformation'},
-      {id:'r4',t:2026.74,y:190,ref:'R5 · pitch',yr:'2026',title:'DRDO, Lucknow',sub:'Proposed my startup',where:'DRDO, Lucknow · 2026',pts:['Visited DRDO in Lucknow and proposed my startup'],tbd:1},
+      {id:'r4',t:2026.88,y:190,ref:'R5 · talk',yr:'19 Nov 2026',title:'DTTC, DRDO Lucknow',sub:'Addressed the MSME Meet',where:'Defence Technology & Test Centre, DRDO · 19 Nov 2026',pts:['Addressed the MSME Meet on DRDO initiatives for regional MSMEs in defence manufacturing','Represented ShieldNex Aerospace: satellite intelligence, securing what’s yours','Takeaway: capacity building is the real bottleneck, and the real opportunity']},
       {id:'w1',t:2023.5,y:400,ref:'W1 · intern',yr:'2023',title:'Deloitte',sub:'Data analytics, virtual',where:'Data analytics virtual internship · 2023',pts:['Data analytics virtual intern']},
       {id:'w2',t:2026.36,y:368,ref:'W2 · intern',yr:'2026–',title:'CDAC India',sub:'ML Engineer intern',where:'ML Engineer intern · May 2026 – present',pts:['Automating ML pipelines','Integrating the Q-Arunayaa Build workspace into QTelescope (Nov 2026)']},
       {id:'w3',t:2026.45,y:446,ref:'W3 · engineer',yr:'2026–',title:'ShieldNex',sub:'GIS & data pipelines',where:'GIS & data pipeline engineer · Jun 2026 – present',pts:['Geospatial pipelines for a defence startup','Under India’s IN-SPACe NGP 2024 programme']},
       {id:'l1',t:2024.6,y:756,ref:'L1 · move',yr:'2024',title:'Lucknow → Chennai',sub:'1,800 km from home',where:'2024 · for the M.Sc.',pts:['Study far from home ✓','1,800 km from Lucknow'],life:1},
       {id:'l2',t:2026.72,y:756,ref:'L2 · trek',yr:'Oct 2026',title:'Madhyamaheshwar',sub:'Himalayan trek',where:'Himalayan trek · Oct 2026',pts:['Multi-day trek, full disconnection ✓'],life:1},
-      {id:'now',t:2026.99,x:2250,y:406,ref:'now',yr:'Dec 2026',title:'Open to work',sub:'DS / ML Engineer roles',where:'Data Scientist / ML Engineer roles',pts:['Full-time roles, research collaborations and interesting builds','anubhavverma9369@gmail.com'],now:1,link:'mailto:anubhavverma9369@gmail.com'},
+      {id:'now',t:2026.99,x:2400,y:406,ref:'now',yr:'Dec 2026',title:'Open to work',sub:'DS / ML Engineer roles',where:'Data Scientist / ML Engineer roles',pts:['Full-time roles, research collaborations and interesting builds','anubhavverma9369@gmail.com'],now:1,link:'mailto:anubhavverma9369@gmail.com'},
     ];
     const MONTH={'Jan':0,'Feb':1,'Mar':2,'Apr':3,'May':4,'Jun':5,'Jul':6,'Aug':7,'Sep':8,'Oct':9,'Nov':10,'Dec':11};
     const rows=[-1e9,-1e9,-1e9],ry=[548,612,676];
@@ -295,16 +295,16 @@
   }
   function journey(){
     const wrap=$('#jwrap');if(!wrap)return;const N=journeyNodes(),byId=Object.fromEntries(N.map(n=>[n.id,n]));
-    const CW=2500,CH=850,BUS=532;
+    const CW=2650,CH=850,BUS=532;
     // [from, to, route]  route: h = elbow from right pin to left pin · v = from top/bottom centre
-    const LINKS=[['e1','e2'],['e2','e3'],['e1','r0'],['e2','r1'],['e2','w1'],['e3','r3'],['e3','b-misinformation','bus'],['b-misinformation','r2','v'],['r2','r4'],['w1','w2'],['w1','w3'],['l1','l2'],
+    const LINKS=[['e1','e2'],['e2','e3'],['e1','r0'],['e2','r1'],['e2','w1'],['e3','r3'],['e3','b-misinformation','bus'],['b-misinformation','r2','v'],['r2','r4'],['w3','r4'],['w1','w2'],['w1','w3'],['l1','l2'],
       ['r4','now'],['w2','now'],['w3','now'],['l2','now'],['bus','now']];
     let html=`<div class="jcanvas" id="jcanvas" style="width:${CW}px;height:${CH}px">`;
     LANES.forEach(([l,y0],i)=>{html+=`<div class="lane-band" style="top:${y0}px;width:${CW}px"></div><span class="lane-label" style="top:${y0+10}px">${String(i+1).padStart(2,'0')} · ${l}</span>`});
     YX.slice(0,-1).forEach(([y,x])=>{html+=`<span class="yr-line" style="left:${x}px;top:22px;height:${CH-22}px"></span><span class="yr" style="left:${x+6}px;top:14px">${y}</span>`});
     html+=`<svg class="wires" width="${CW}" height="${CH}" id="jsvg"></svg>`;
     N.forEach(n=>{html+=`<button class="chipn${n.build?' build':''}${n.life?' life':''}${n.tbd?' tbd':''}${n.now?' now':''}" data-id="${n.id}" style="left:${n.x}px;top:${n.y}px"><span class="ref"><span>${esc(n.ref)}</span><span>${esc(n.yr)}</span></span><h4>${esc(n.title)}</h4>${n.sub?`<p>${esc(n.sub)}</p>`:''}</button>`});
-    html+=`</div><div class="jlegend"><span><i></i>milestone</span><span><i class="d"></i>life</span><span><i class="t"></i>details soon</span></div><div class="jmini" id="jmini"></div>
+    html+=`</div><div class="jlegend"><span><i></i>milestone</span><span><i class="d"></i>life</span></div><div class="jmini" id="jmini"></div>
       <aside class="jdrawer" id="jdrawer" aria-live="polite"></aside>
       <div class="jhud"><button class="jbtn play" id="jplay"><svg viewBox="0 0 10 10"><path d="M1 0l9 5-9 5z"/></svg><span>play the route</span></button><button class="jbtn" id="jin" aria-label="Zoom in">+</button><button class="jbtn" id="jout" aria-label="Zoom out">−</button><button class="jbtn" id="jfit" aria-label="Fit">⊡</button><span class="jfocus" id="jfocus">focus · <b>hover a part</b></span></div>`;
     wrap.innerHTML=html;
@@ -328,7 +328,7 @@
       svg.innerHTML=s}
     let sc=.72,px=0,py=0;const apply=()=>{canvas.style.transform=`translate(${px}px,${py}px) scale(${sc})`;miniSync()};
     const clamp=()=>{const W=wrap.clientWidth,H=wrap.clientHeight;px=Math.min(120,Math.max(W-CW*sc-120,px));py=Math.min(80,Math.max(H-CH*sc-80,py))};
-    function fit(){const W=wrap.clientWidth,H=wrap.clientHeight;const x0=800,x1=2450;sc=Math.min(1,(H-64)/CH,(W-40)/(x1-x0));px=20-x0*sc;py=(H-CH*sc)/2-14;if(W<700){sc=.6;px=W-CW*sc;py=8}clamp();apply()}
+    function fit(){const W=wrap.clientWidth,H=wrap.clientHeight;const x0=960,x1=2600;sc=Math.min(1,(H-64)/CH,(W-40)/(x1-x0));px=20-x0*sc;py=(H-CH*sc)/2-14;if(W<700){sc=.6;px=W-CW*sc;py=8}clamp();apply()}
     function zoom(f,cx=wrap.clientWidth/2,cy=wrap.clientHeight/2){const o=sc;sc=Math.max(.3,Math.min(1.6,sc*f));px=cx-(cx-px)*(sc/o);py=cy-(cy-py)*(sc/o);clamp();apply()}
     function centerOn(n,s=1){const b=box(n.id);const W=wrap.clientWidth-(innerWidth>860?340:0),H=wrap.clientHeight-(innerWidth>860?0:220);sc=s;px=W/2-(n.x+b.w/2)*sc;py=H/2-(n.y+b.h/2)*sc;canvas.style.transition='transform .9s cubic-bezier(.45,0,.25,1)';apply();setTimeout(()=>canvas.style.transition='',950)}
     let drag=false,sx,sy,ox,oy,moved=false;
@@ -361,23 +361,21 @@
   const CHECKS=[
     {pin:'A',by:'DST, Govt. of India',what:'INSPIRE Scholar',note:'Top 1% nationwide in STEM.',top:'dst · govt. of india',mid:'INSPIRE',sub:'top 1% · stem',bot:'scholar',x:24,y:30,r:-8,
       body:'Selected as a <mark>DST INSPIRE Scholar</mark>, a Government of India scholarship for the <mark>top 1% of students nationwide</mark> in science.',seal:'DST',role:'Department of Science & Technology'},
-    {pin:'B',by:'Shaastra, IIT Madras',what:'Hackathon runner-up',note:'Competitive ML, 2024.',top:'shaastra · iit madras',mid:'2nd',sub:'hackathon',bot:'runner-up · 2024',x:172,y:52,r:5,
-      body:'Finished <mark>runner-up at the Shaastra hackathon</mark>, IIT Madras’ technical festival, in a competitive ML track.',seal:'IITM',role:'IIT Madras · 2024'},
-    {pin:'C',by:'ICNCS 2025',what:'Paper presented',note:'Fake-news detection with BERT.',top:'icncs 2025 · vit chennai',mid:'PAPER',sub:'fake news',bot:'presented',x:320,y:24,r:-3,
+    {pin:'B',by:'ICNCS 2025',what:'Paper presented',note:'Fake-news detection with BERT.',top:'icncs 2025 · vit chennai',mid:'PAPER',sub:'fake news',bot:'presented',x:244,y:50,r:-3,
       body:'Presented my <mark>fake-news detection paper</mark> at ICNCS 2025, VIT Chennai: the fine-tuned BERT model behind the browser extension on sheet A-02.',seal:'ICN',role:'Conference · VIT Chennai'},
-    {pin:'D',by:'NPTEL, IIT Madras',what:'Elite certificate',note:'Large Language Models.',top:'nptel · iit madras',mid:'ELITE',sub:'llms',bot:'certified',x:468,y:44,r:7,
+    {pin:'C',by:'DTTC, DRDO Lucknow',what:'Addressed the MSME Meet',note:'For ShieldNex Aerospace, 19 Nov 2026.',top:'dttc · drdo · lucknow',mid:'TALK',sub:'msme meet',bot:'19 · 11 · 2026',x:462,y:24,r:5,
+      body:'On <mark>19 November 2026</mark> I addressed the MSME Meet at the <mark>Defence Technology & Test Centre (DTTC), DRDO, Lucknow</mark>, representing ShieldNex Aerospace, and shared what we are building: satellite intelligence. What stayed with me: DRDO is bringing regional MSMEs in as partners in building capability, not as vendors on the sidelines.',seal:'DRDO',role:'Ministry of Defence, Govt. of India'},
+    {pin:'D',by:'NPTEL, IIT Madras',what:'Elite certificate',note:'Large Language Models.',top:'nptel · iit madras',mid:'ELITE',sub:'llms',bot:'certified',x:60,y:212,r:7,
       body:'Earned an <mark>NPTEL Elite certificate in Large Language Models</mark> from IIT Madras.',seal:'NPTEL',role:'IIT Madras'},
-    {pin:'E',by:'Intel Unnati',what:'Generative AI',note:'Certification.',top:'intel unnati',mid:'GenAI',sub:'generative ai',bot:'certified',x:96,y:212,r:4,
+    {pin:'E',by:'Intel Unnati',what:'Generative AI',note:'Certification.',top:'intel unnati',mid:'GenAI',sub:'generative ai',bot:'certified',x:262,y:200,r:4,
       body:'Completed <mark>Generative AI</mark> through the Intel Unnati programme.',seal:'INTEL',role:'Intel Unnati'},
-    {pin:'F',by:'IBM',what:'Quantum Information',note:'Badge.',top:'ibm quantum',mid:'|ψ⟩',sub:'quantum info',bot:'badge',x:244,y:200,r:-6,
+    {pin:'F',by:'IBM',what:'Quantum Information',note:'Badge.',top:'ibm quantum',mid:'|ψ⟩',sub:'quantum info',bot:'badge',x:466,y:214,r:-6,
       body:'Earned IBM’s <mark>Quantum Information badge</mark>, the groundwork for the 4-qubit circuit on sheet A-01.',seal:'IBM',role:'IBM Quantum'},
-    {pin:'G',by:'DRDO, Lucknow',what:'Startup proposal',note:'Visited and pitched.',top:'drdo · lucknow',mid:'PITCH',sub:'startup',bot:'2026',x:392,y:214,r:3,
-      body:'Visited <mark>DRDO in Lucknow</mark> and <mark>proposed my startup</mark> there.',seal:'DRDO',role:'Defence Research & Development Organisation'},
   ];
   function stampSVG(c,i){const R=60,id='sp'+i;return `<svg viewBox="-66 -66 132 132"><defs><path id="${id}t" d="M-47 0a47 47 0 0 1 94 0"/><path id="${id}b" d="M-50 0a50 50 0 0 0 100 0"/></defs><circle class="ring" r="${R}"/><circle class="ring2" r="${R-17}"/><text><textPath href="#${id}t" startOffset="50%" text-anchor="middle"${c.top.length>16?' textLength="128" lengthAdjust="spacing"':''}>${esc(c.top)}</textPath></text><text><textPath href="#${id}b" startOffset="50%" text-anchor="middle" dominant-baseline="hanging"${c.bot.length>16?' textLength="120" lengthAdjust="spacing"':''}>${esc(c.bot)}</textPath></text><text class="mid" y="6">${esc(c.mid)}</text><text class="sub" y="22">${esc(c.sub)}</text></svg>`}
   function signed(){
     const host=$('#signedBody');if(!host)return;
-    host.innerHTML=`<div class="signed-top"><div><div class="stampboard" id="board">${CHECKS.map((c,i)=>`<button class="stamp" data-i="${i}" style="left:${c.x}px;top:${c.y}px;--r:${c.r}deg" aria-label="${esc(c.by)}: ${esc(c.what)}">${stampSVG(c,i)}<span class="pinlbl">${c.pin}</span></button>`).join('')}</div><div class="board-cap">↳ seven stamps, as issued · click one</div></div>
+    host.innerHTML=`<div class="signed-top"><div><div class="stampboard" id="board">${CHECKS.map((c,i)=>`<button class="stamp" data-i="${i}" style="left:${c.x}px;top:${c.y}px;--r:${c.r}deg" aria-label="${esc(c.by)}: ${esc(c.what)}">${stampSVG(c,i)}<span class="pinlbl">${c.pin}</span></button>`).join('')}</div><div class="board-cap">↳ six stamps, as issued · click one</div></div>
       <div class="feature" id="feature"></div></div>
       <table class="ctable"><thead><tr><th>check</th><th>issued by</th><th>what</th><th>note</th><th>pin</th></tr></thead><tbody>${CHECKS.map((c,i)=>`<tr data-i="${i}"><td class="chk">chk ${i+1}</td><td class="by">${esc(c.by)}</td><td class="role">${esc(c.what)}</td><td>${esc(c.note)}</td><td class="pin">${c.pin}</td></tr>`).join('')}</tbody>
       <tfoot><tr><td colspan="2">project · <b>Anubhav Verma, ML engineer</b></td><td>frame 06 / 07</td><td>scale 1:1</td><td>status · <b>approved</b></td></tr></tfoot></table>`;
