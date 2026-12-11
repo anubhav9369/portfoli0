@@ -3,7 +3,7 @@
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
   window.AV={$,$$,RM};
-  window.AVATAR=window.AVATAR||'assets/img/avatar.webp';
+  window.AVATAR=window.AVATAR||'assets/img/avatar.svg';
 
   const frameLeft=()=>{const f=$('.frame');return f?f.getBoundingClientRect().left:0};
   const frameW=()=>{const f=$('.frame');return f?f.offsetWidth:1132};
@@ -124,7 +124,7 @@
   const answer=q=>{const l=q.toLowerCase();for(const e of KB)if(e.k.some(k=>l.includes(k)))return e.a;return null};
   function setupChat(){
     const bar=$('#askbar'),chat=$('#chat');if(!bar||!chat)return;
-    const ava=`<img src="assets/img/avatar-sm.webp" alt="">`;
+    const ava=`<img src="assets/img/avatar.svg" alt="">`;
     bar.innerHTML=`<span class="ava">${ava}</span><span class="typed" id="ask-typed"></span><kbd>⌘K</kbd>`;
     chat.innerHTML=`<div class="chat-head"><span class="ava">${ava}</span><div><b>Portfolio assistant</b><span>answers from this site · runs in your browser</span></div><button class="ibtn x" id="chat-x" aria-label="Close chat"><svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></svg></button></div>
       <div class="chat-msgs" id="chat-msgs"><div class="msg bot">Hi! I know Anubhav's projects, experience, achievements and what he's like outside work. Ask away.</div></div>
