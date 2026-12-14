@@ -24,7 +24,11 @@
   window.fetchPosts = function(){
     if(cache) return cache;
     try { const c = JSON.parse(sessionStorage.getItem(KEY)||'null'); if(c && Date.now()-c.at < 6e5) return (cache = Promise.resolve(c.data)); } catch(e){}
-    const apiList = `https://dev.to/api/articles?username=${USERNAME}&per_page=30`;
+    /* dev.to's CDN keeps this list for up to 48h, does not clear it when a post is published,
+       and ignores unknown query params. per_page is a real param, so it is rotated every
+       15 minutes (900 distinct values, ~9 days per cycle): a new post shows up here within ~15 min. */
+    const bucket = Math.floor(Date.now() / 9e5);
+    const apiList = `https://dev.to/api/articles?username=${USERNAME}&per_page=${100 + bucket % 900}`;
     const rssUrl = 'https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(`https://dev.to/feed/${USERNAME}`);
     cache = fetch(apiList).then(r => { if(!r.ok) throw new Error(r.status); return r.json(); })
       .then(api => Array.isArray(api) && api.length ? api.map(fromApi) : Promise.reject())
