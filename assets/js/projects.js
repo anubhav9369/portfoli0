@@ -330,7 +330,7 @@ analysis = extract_json(resp)        # ATS score, strengths, gaps, roles
     type: "Desktop app · Companion", role: "Full-stack Developer", built: "Sep 2026", year: "2026",
     status: "Open source", platform: "macOS + Windows · Tauri", team: "Solo",
     visit: "", source: "https://github.com/anubhav9369/Ghar",
-    cover: "assets/img/work/ghar-cover.webp", shot: "assets/img/work/ghar-live.webp",
+    cover: "assets/img/work/ghar-cover.webp", shot: "assets/img/work/ghar-live.webp", loop: "assets/img/work/ghar-loop.mp4", desktop: true,
     outcome: { v: "11", cap: "language packs, romanized" },
     note: "Maa, from the top of your screen",
     metrics: [ {v:"11",cap:"romanized Indian language packs, Hindi to Assamese"}, {v:"10 × 8",cap:"mom designs, eight expressions each"}, {v:"0",cap:"accounts, ads or analytics — local-first"} ],
@@ -340,7 +340,8 @@ analysis = extract_json(resp)        # ATS score, strengths, gaps, roles
         "Reminder apps nag like software. The voice that actually gets you to drink water, sit straight and call home is not a notification — it is <em>Maa</em>.",
         "Ghar is a free desktop companion for macOS and Windows: an Indian mom leans in from the top edge of your screen — aligned with the notch on Macs that have one — with short, affectionate reminders in romanized Hindi, Tamil, Malayalam, Kannada, Telugu, Bengali, Marathi, Gujarati, Punjabi, Odia or Assamese. Deliberately local-first: no account, no ads, no analytics, no cloud backend." ] },
       { title:"How it works", body:[
-        "The split is intentional: <em>Rust decides when</em> a reminder is due — low battery, charger connected, water, meals, posture, movement breaks, long screen sessions, bedtime, birthdays, custom repeating reminders — and emits a stable reminder ID. <em>TypeScript decides what she says and how she looks</em>, looking the line up in the active language pack across 10 mom designs and 8 expressions. Adding a language never touches the OS code.",
+        "The split is intentional: <em>Rust decides when</em> a reminder is due, <em>TypeScript decides what she says and how she looks</em>. Adding a language never touches the OS code.",
+        "Rust watches the real triggers — low battery, charger connected, water, meals, posture, movement breaks, long screen sessions, bedtime, birthdays and custom repeating reminders — and emits a stable reminder ID. The overlay looks the line up in the active language pack and picks one of 10 mom designs and 8 expressions.",
         "A transparent top-edge overlay, menu-bar / system-tray controls, quiet hours, idle detection and launch at login make her feel native, while <em>Tauri 2</em> keeps the always-running app far smaller than an Electron bundle." ],
         file:"overlay.ts", code:`await listen<ReminderEvent>(REMINDER_EVENT, async ({ payload }) => {
   if (settings.paused) return;
