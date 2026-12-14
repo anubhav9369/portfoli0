@@ -248,7 +248,7 @@ body.has-cursor .ru-mark,body.has-cursor .ru-val{opacity:1}
 .tile .chip small{font:10px/1 var(--hand);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .tile:hover .chip,.tile:focus-visible .chip{transform:none;opacity:1}
 .tile .tno{position:absolute;right:14px;top:12px;font:10px/1 var(--hand);letter-spacing:.14em;color:rgba(255,255,255,.7);text-transform:uppercase;mix-blend-mode:difference}
-.t-a{grid-column:span 5}.t-b{grid-column:span 4}.t-c{grid-column:span 3}.t-d{grid-column:span 6;grid-row:span 1}.t-e{grid-column:span 6}
+.t-a{grid-column:span 5}.t-b{grid-column:span 4}.t-c{grid-column:span 3}.t-d{grid-column:span 6;grid-row:span 1}.t-e{grid-column:span 6}.t-f{grid-column:span 12}
 .tile.phone{background:#0E1A14;display:grid;place-items:center}
 .tile.phone img{width:auto;height:88%;object-fit:contain;border-radius:18px;box-shadow:0 20px 40px -18px rgba(0,0,0,.7)}
 .mosaic-foot{display:flex;justify-content:center;padding:34px 0 64px}
@@ -625,7 +625,7 @@ html.intro-pending,html.intro-pending body{overflow:hidden}
   .tblock .c:nth-child(even){border-left:1px solid var(--hair)}
   .tblock .c:first-child,.tblock .c:nth-child(2){border-top:0}
   .mosaic{grid-auto-rows:240px}
-  .t-a,.t-b,.t-c,.t-d,.t-e{grid-column:span 12}
+  .t-a,.t-b,.t-c,.t-d,.t-e,.t-f{grid-column:span 12}
   .modal{padding:0}
   .modal-card{grid-template-columns:1fr;border-radius:0;overflow:auto}
   .modal-vis{min-height:320px;padding:24px}

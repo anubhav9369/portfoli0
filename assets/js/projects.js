@@ -320,6 +320,43 @@ analysis = extract_json(resp)        # ATS score, strengths, gaps, roles
       { title:"Results", body:[
         "A live Vercel app that turns a raw PDF into structured, actionable insight — ATS score, role fit, and interview prep — with transparent benchmarks across three prompting strategies." ] }
     ]
+  },
+  "ghar": {
+    group: "build", code: "B-06", short: "Ghar",
+    name: "Ghar — A Little Home on Your Screen",
+    title: "Ghar",
+    one: "Maa leans in from the top of your screen with reminders in the language you grew up hearing.",
+    tagline: "A little home on your screen — Maa leans in from the top of your display with gentle reminders in the language you grew up hearing.",
+    type: "Desktop app · Companion", role: "Full-stack Developer", built: "Sep 2026", year: "2026",
+    status: "Open source", platform: "macOS + Windows · Tauri", team: "Solo",
+    visit: "", source: "https://github.com/anubhav9369/Ghar",
+    cover: "assets/img/work/ghar-cover.webp", shot: "assets/img/work/ghar-live.webp",
+    outcome: { v: "11", cap: "language packs, romanized" },
+    note: "Maa, from the top of your screen",
+    metrics: [ {v:"11",cap:"romanized Indian language packs, Hindi to Assamese"}, {v:"10 × 8",cap:"mom designs, eight expressions each"}, {v:"0",cap:"accounts, ads or analytics — local-first"} ],
+    tech: ["Tauri 2","Rust","TypeScript","Vite"],
+    sections: [
+      { title:"Why I built this", body:[
+        "Reminder apps nag like software. The voice that actually gets you to drink water, sit straight and call home is not a notification — it is <em>Maa</em>.",
+        "Ghar is a free desktop companion for macOS and Windows: an Indian mom leans in from the top edge of your screen — aligned with the notch on Macs that have one — with short, affectionate reminders in romanized Hindi, Tamil, Malayalam, Kannada, Telugu, Bengali, Marathi, Gujarati, Punjabi, Odia or Assamese. Deliberately local-first: no account, no ads, no analytics, no cloud backend." ] },
+      { title:"How it works", body:[
+        "The split is intentional: <em>Rust decides when</em> a reminder is due — low battery, charger connected, water, meals, posture, movement breaks, long screen sessions, bedtime, birthdays, custom repeating reminders — and emits a stable reminder ID. <em>TypeScript decides what she says and how she looks</em>, looking the line up in the active language pack across 10 mom designs and 8 expressions. Adding a language never touches the OS code.",
+        "A transparent top-edge overlay, menu-bar / system-tray controls, quiet hours, idle detection and launch at login make her feel native, while <em>Tauri 2</em> keeps the always-running app far smaller than an Electron bundle." ],
+        file:"overlay.ts", code:`await listen<ReminderEvent>(REMINDER_EVENT, async ({ payload }) => {
+  if (settings.paused) return;
+
+  // A reminder arriving while she is already out replaces the current one:
+  // stacking two bubbles would be worse than dropping the older message.
+  clearPhaseTimer();
+  try {
+    await deliver(payload);
+  } catch (error) {
+    console.error("[ghar] delivery failed.", error);
+  }
+});` },
+      { title:"Results", body:[
+        "At <em>v0.4.3</em> with universal macOS and Windows installers built, and the full source public on GitHub. Weather reminders are written but honestly marked <em>coming later</em> in the app — they need a privacy-conscious location design before they ship, and Ghar does not phone home for anything." ] }
+    ]
   }
 };
-window.ORDER = ["brain-tumor","misinformation","papermind","grant-eval","farmaish","clackr","spendly","medisimplify","resume-ai"];
+window.ORDER = ["brain-tumor","misinformation","papermind","grant-eval","farmaish","clackr","spendly","medisimplify","resume-ai","ghar"];

@@ -39,7 +39,7 @@
   }
 
   /* ═══ AVATAR — hover / click to get a line ═══ */
-  const LINES=['hi again.','try dragging the cube →','the polaroids flip, by the way.','press ▶ on the journey map.','ask me anything ↓','yes, all nine are real projects.'];
+  const LINES=['hi again.','try dragging the cube →','the polaroids flip, by the way.','press ▶ on the journey map.','ask me anything ↓','yes, all ten are real projects.'];
   let li=0,hideT,typeT;
   function sayHi(text){const b=$('#ava-bubble');if(!b)return;clearTimeout(hideT);clearInterval(typeT);b.classList.add('on');typeT=typeInto($('.t',b),text,38,()=>{hideT=setTimeout(()=>b.classList.remove('on'),2200)})}
   function avatar(){
@@ -187,7 +187,7 @@
 
   /* ═══ FRAME 03 · BUILDS MOSAIC + ENTRY MODAL ═══ */
   function builds(){
-    const host=$('#mosaic');if(!host)return;const ids=ORDER.filter(id=>P[id].group==='build');const cls=['t-a','t-b','t-c','t-d','t-e'];
+    const host=$('#mosaic');if(!host)return;const ids=ORDER.filter(id=>P[id].group==='build');const cls=['t-a','t-b','t-c','t-d','t-e','t-f'];
     const media=p=>p.loop&&!RM?`<video muted loop playsinline preload="none" poster="${p.shot}" src="${p.loop}"></video>`:`<img loading="lazy" src="${p.shot}" alt="">`;
     host.innerHTML=ids.map((id,i)=>{const p=P[id];return `<button class="tile ${cls[i%cls.length]}${p.phone?' phone':''}" data-id="${id}" aria-label="Open ${esc(p.title)}">${media(p)}<span class="tno">${p.code}</span><span class="chip"><small>${p.code}</small>${esc(p.title)} ↗</span></button>`}).join('');
     $$('video',host).forEach(v=>onVisible(v,on=>{if(on){v.play().catch(()=>{})}else v.pause()},{threshold:.2}));
@@ -318,7 +318,7 @@
       const builds=N.filter(n=>n.build),bx0=Math.min(...builds.map(n=>n.x))-30,nb=box('now');
       s+=`<path class="wire" id="jbus" d="M${bx0} ${BUS}H${nb.x+nb.w/2}V${nb.y+nb.h}"/>`;ids.push('jbus');
       builds.forEach(n=>{const b=box(n.id);s+=`<path class="wire" data-a="${n.id}" data-b="bus" d="M${n.x+24} ${BUS}V${n.y}"/><circle cx="${n.x+24}" cy="${BUS}" r="2.4" fill="#9AA0A9"/>`});
-      s+=`<text x="${bx0}" y="${BUS-6}" style="font:9px 'Architects Daughter';letter-spacing:.14em;fill:#8B909A">BUILD BUS · 9 SHIPPED</text>`;
+      s+=`<text x="${bx0}" y="${BUS-6}" style="font:9px 'Architects Daughter';letter-spacing:.14em;fill:#8B909A">BUILD BUS · 10 SHIPPED</text>`;
       LINKS.forEach(([a,b,rt],i)=>{if(a==='bus'||b==='bus'&&rt!=='bus')return;const A=box(a),B=box(b);let d;
         if(rt==='bus'){const x1=A.x+A.w,y1=A.y+A.h/2;d=elbow(x1,y1,bx0,BUS,x1+40)}
         else if(rt==='v'){const x1=A.x+A.w,y1=A.y+A.h/2,x2=Math.round(B.x+B.w*.6),y2=B.y+B.h;d=`M${x1} ${y1}H${x2-8}Q${x2} ${y1} ${x2} ${y1-8}V${y2}`}
